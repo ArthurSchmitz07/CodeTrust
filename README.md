@@ -6,7 +6,7 @@ The central question is: **When different AI models receive the same programming
 
 ## Current status
 
-Initial project documentation and repository setup. No application, dependencies, evaluation runner, or benchmark results are available yet.
+The public repository and initial documentation are available. The frontend contains a responsive CodeTrust introduction page with the project's purpose, current status, and planned evaluation criteria. It uses React, TypeScript, Tailwind CSS, and the Next.js App Router inside `src/`. The dashboard, backend, evaluation runner, and benchmark results are not implemented yet.
 
 ## Planned approach
 
@@ -29,7 +29,37 @@ Static analysis findings are signals for review, not proof that code is secure. 
 | Database | SQLite initially |
 | Version control | Git, GitHub |
 
-Dependencies have not been installed. Setup instructions will be added as each component is implemented and validated.
+Frontend dependencies are recorded in `frontend/package.json` and pinned by `frontend/package-lock.json`. Backend and evaluation dependencies have not been installed.
+
+## Run the frontend
+
+Requirements: Node.js 20.9 or newer and npm. Initial validation uses Node.js 24.19.0 and npm 11.17.0 on Windows.
+
+From the repository root in PowerShell:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open the local URL shown in the terminal, normally [http://localhost:3000](http://localhost:3000). Stop the server with `Ctrl+C`. The page introduces CodeTrust and describes its planned approach; the dashboard is a future step.
+
+Checks, also from `frontend/`:
+
+```powershell
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run build
+```
+
+`lint` checks code conventions, `typecheck` generates Next.js route types and checks TypeScript, and `build` prepares the production application. To serve the production build locally, run `npm.cmd run start` after a successful build.
+
+The layout uses `next/font/google` to download Geist fonts during compilation; the first development compilation and production build require access to Google's font servers.
+
+See the [frontend guide](frontend/README.md) for the generated files and their roles.
+
+On December 10, 2026, lint, type checking, and the production build passed for the CodeTrust introduction page. The production page returned HTTP 200, with no browser console warnings or errors. Desktop and mobile layouts were checked at widths of 1440, 375, and 320 pixels without horizontal overflow. The internal approach link worked. No dependencies were added or changed.
 
 ## Planned structure
 
